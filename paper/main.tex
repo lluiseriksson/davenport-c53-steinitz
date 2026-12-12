@@ -60,7 +60,7 @@ We improve all three regimes unconditionally via three independent advances:
   \]
   strictly improving Xiang's $19p - 30 - 8r$ at every $(p, r)$ (slope $-17r$ for $r \le (p-7)/9$ and a full $-p$ reduction for $r \ge (p-7)/9$). Via a closed-form four-step Freeze--Schmid iteration (Theorem~\ref{thm:univ-dk}), this reduces the universal multi-zero-sum slope from $355/54 \approx 6.5741$ to $82283/13122 \approx 6.2706$ ($\le 6.28$) for all primes $p \ge 17$, drops $A(11)$ from $60$ to $57$ and $A(13)$ from $73$ to $69$, and yields the purely algebraic bound $C_{53} \le 57/17 \approx 3.352941$ (zero finite searches).
   \item \textbf{Quadric Multiplicity Absorption and Self-Contained Reiher Bound (Theorem~\ref{thm:p7-mq2}).} Combining a self-contained group-ring proof of Reiher's theorem $\sconst(C_p^2) \le 4p - 3$ with an elementary proof of Dickson's affine quadric dichotomy ($|Z(Q)| \le p^2 + p$ unless $Q$ splits into $\le 2$ affine planes) and a reserve-and-absorb multiplicity-$\ge 2$ lemma, we prove purely algebraically that $\sconst_{\le 8}(C_7^3) \le 87$, reducing $A(7)$ from $33$ to $32$.
-  \item \textbf{Eight-Core Saturation in $C_5^3$ (Theorem~\ref{thm:eta5-47}).} By proving exact line-multiplicity plane bounds $f(5,1)=5$, $f(5,2)=8$, $f(5,3)=9$, a 2D multiplicity-$4$ structural lemma, a one-line six-plane pigeonhole reduction ($36 + 2a + b \ge 43 \implies 1 + 2a + b \ge 8$), and saturation of all $8$-vector multiplicity-$4$ cores in $\F_5^3$, we establish $\etaconst(C_5^3) \le 47$ and $A(5) = 16$ without external computational axioms.
+  \item \textbf{Eight-Core Saturation in $C_5^3$ (Theorem~\ref{thm:eta5-47}).} By establishing exact line-multiplicity plane bounds $f(5,1)=5$, $f(5,2)=8$, $f(5,3)=9$, a 2D multiplicity-$4$ structural lemma, a one-line six-plane pigeonhole reduction ($36 + 2a + b \ge 43 \implies 1 + 2a + b \ge 8$), and exhaustive saturation of all $8$-vector multiplicity-$4$ cores in $\F_5^3$, we establish $\etaconst(C_5^3) \le 47$ and $A(5) = 16$, with every finite verification kernel-checked via \texttt{decide} in standalone Lean~4.36.0 (zero external axioms, zero \texttt{native\_decide}).
 \end{enumerate}
 Assembling these via an exact prime-power excess-peeling induction that closes all $n$ having any prime-power factor $Q \ge 17$ in one line and verifies all $239$ divisors $n \ge 2$ of $720720 = 2^4 \cdot 3^2 \cdot 5 \cdot 7 \cdot 11 \cdot 13$ (Theorem~\ref{thm:global-c53}), we obtain the new unconditional world record
 \[
@@ -145,15 +145,23 @@ We work in the commutative group algebra $R = \F_p[C_q^r]$ for a prime power $q 
 \end{equation}
 gives coordinate maps $\Phi_1 \colon \F_p^3 \to \F_p^4$, $\Phi_1(x) = (1, x_1, x_2, x_3)$, and $\Phi_2 \colon \F_p^3 \to \F_p^{10}$, $\Phi_2(x) = (1, x_1, x_2, x_3, \binom{x_1}{2}, \binom{x_2}{2}, \binom{x_3}{2}, x_1 x_2, x_1 x_3, x_2 x_3)$, such that $\sum_{x \in B} c_x [x] - [a_*] \in J^{d+1}$ if and only if $\sum_{x \in B} c_x \Phi_d(x) = \Phi_d(a_*)$ ($d \in \{1, 2\}$). Note that~\eqref{eq:binom} requires no division by $2$.
 
-\begin{theorem}[Olson~\cite{Olson1969}, Freeze--Schmid/Xiang~\cite{FreezeSchmid2010,Xiang2026}, BSP~\cite{BSP2012}]
+\begin{theorem}[Olson~\cite{Olson1969}, Multi-Zero-Sum Base $\dav_2$, and BSP~\cite{BSP2012}]
 \label{thm:classic-base}
 Let $p$ be a prime.
 \begin{enumerate}[label=\textup{(\roman*)},nosep,leftmargin=2em]
-  \item For every $a \ge 1$ and $r \ge 1$, $\dav(C_{p^a}^r) = r(p^a - 1) + 1$, and for any sequence $S$ of length $n$ over $C_p^r$ and $0 \le m \le n - r(p-1) - 1$, $\sum_{j=0}^n (-1)^j \binom{n-j}{m} N^j(S) \equiv 0 \pmod{p}$, where $N^j(S)$ counts zero-sum $j$-subsequences of $S$.
+  \item \textup{(Olson~\cite{Olson1969})} For every $a \ge 1$ and $r \ge 1$, $\dav(C_{p^a}^r) = r(p^a - 1) + 1$, and for any sequence $S$ of length $n$ over $C_p^r$ and $0 \le m \le n - r(p-1) - 1$, $\sum_{j=0}^n (-1)^j \binom{n-j}{m} N^j(S) \equiv 0 \pmod{p}$, where $N^j(S)$ counts zero-sum $j$-subsequences of $S$.
   \item For every prime $p \ge 5$, $\dav_2(C_p^3) \le (9p - 5)/2$.
-  \item For every odd prime $p \ge 3$, $\sconst_{\le (3p-1)/2}(C_p^3) \le 6p - 3$ and $\sconst(C_p^2) \le 6p - 5$.
+  \item \textup{(Bhowmik--Schlage-Puchta~\cite{BSP2012})} For every odd prime $p \ge 3$, $\sconst_{\le (3p-1)/2}(C_p^3) \le 6p - 3$.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}[Self-contained proof of~(ii) from~(i)]
+Suppose for contradiction that $S$ is a sequence of length $(9p - 5)/2$ over $C_p^3$ with no two disjoint nonempty zero-sum subsequences. Set $g_0 := -\sum_{x \in S} x$ and $T := g_0 \cdot S$, so $n := |T| = (9p - 3)/2$ and $\sum_{x \in T} x = 0$. Put $d := (3p - 1)/2$ and $k := (3p + 1)/2$, noting $n - k = 3p - 2 = \dav(C_p^3)$ and $k + d = 3p$. If $T$ contained a nonempty zero-sum subsequence $A$ of length $1 \le |A| \le d$, then either $g_0 \notin A$ (so $|S \setminus A| \ge (9p-5)/2 - d = 3p - 2 = \dav(C_p^3)$ yields a second disjoint zero-sum in $S$) or $g_0 \in A$ (so $B := T \setminus A \subseteq S$ has $\sum B = 0$ and $|B| \ge n - d = 3p - 1 = \dav(C_p^3) + 1$, and extracting a zero-sum $U_1 \subseteq B \setminus \{x_0\}$ leaves $U_2 := B \setminus U_1 \ni x_0$ as a second disjoint zero-sum in $S$). Thus $N^j(T) = 0$ for $1 \le j \le d$, and by complementing in $T$ ($N^j(T) = N^{n-j}(T)$) also for $n - d \le j \le n - 1$. Hence the only possibly nonzero $N^j(T)$ for $1 \le j \le n - 1$ lie in $k \le j \le n - k$. Applying~(i) to $T$ ($r = 3$, valid for all $0 \le m \le n - (3p - 2) = d$) and weighting the $m$-th congruence by $\binom{-k}{d - m}$, the Chu--Vandermonde identity $\sum_{m=0}^d \binom{-k}{d - m} \binom{n - j}{m} = \binom{n - j - k}{d}$ annihilates every $j \in [k, n - k]$ (since $0 \le n - j - k \le n - 2k = (3p - 5)/2 < d$). Only $j = 0$ ($N^0(T) = 1$) and $j = n$ ($N^n(T) = 1$) survive, yielding
+\[
+  \binom{n - k}{d} + (-1)^n \binom{-k}{d} \;=\; \binom{3p - 2}{p + m_0} + (-1)^{n + d} \binom{3p - 1}{p + m_0} \;\equiv\; 0 \pmod{p},
+\]
+where $m_0 := (p - 1)/2$. Since $n + d = 6p - 2$ is even, Lucas's theorem gives $\binom{3p - 2}{p + m_0} \equiv \binom{2}{1}\binom{p - 2}{m_0} \equiv 2(-1)^{m_0}(m_0 + 1) \equiv (-1)^{m_0} \pmod{p}$ and $\binom{3p - 1}{p + m_0} \equiv \binom{2}{1}\binom{p - 1}{m_0} \equiv 2(-1)^{m_0} \pmod{p}$. Their sum is $3(-1)^{m_0} \not\equiv 0 \pmod{p}$ for every prime $p \ge 5$, contradiction.
+\end{proof}
 
 \begin{lemma}[Elementary Symmetric Ideal Identity~\cite{HanZhang2026a,Xiang2026}]
 \label{lem:elem-symm}
@@ -234,12 +242,12 @@ Since $p \ge 5$ and $2r + 3 \le p$, we have $0 \le s \le r$, $m_1 \le p - 1$, $k
 Greedily extract disjoint subsets $A_1, \dots, A_s \subseteq S$ (size $\le 10$ each) such that $\Phi_2(0) \in \vspan\Phi_2(A_i)$, yielding $1 - H_i \in J^3$ supported on $A_i$.
 Suppose extraction fails at some $i \in \{1, \dots, s\}$, leaving $S_1 := S \setminus (A_1 \sqcup \cdots \sqcup A_{i-1})$. Then $\Phi_2(0) \notin \vspan\Phi_2(S_1)$, so $\dim \vspan\Phi_2(S_1) \le 9$. Now greedily extract $r - i + 1$ disjoint subsets $C_1, \dots, C_{r-i+1} \subseteq S_1$ (size $\le 4$ each) with $\Phi_1(0) \in \vspan\Phi_1(C_t)$, yielding $1 - G_t \in J^2$:
 \begin{itemize}[nosep,leftmargin=1.6em]
-  \item \emph{Subcase 1a-hp (fails at $t \le r - i + 1$):} The remaining sequence $S_{\mathrm{rem}}$ fails to span $\Phi_1(0)$, hence lies in an affine hyperplane $H = \{\phi(x) = 1\} \cong C_p^2$. Any $p$-term zero-sum in $H$ sums to $0$ in $C_p^3$ (length $p \le p + r$), impossible; by Theorem~\ref{thm:classic-base}(iii), $|S_{\mathrm{rem}}| \le \sconst(C_p^2) - 1 \le 6p - 6$. Thus
+  \item \emph{Subcase 1a-hp (fails at $t \le r - i + 1$):} The remaining sequence $S_{\mathrm{rem}}$ fails to span $\Phi_1(0)$, hence lies in an affine hyperplane $H = \{\phi(x) = 1\} \cong C_p^2$. Any $p$-term zero-sum in $H$ sums to $0$ in $C_p^3$ (length $p \le p + r$), impossible; by Alon--Dubiner~\cite{AlonDubiner1995} (or our stronger Lemma~\ref{lem:reiher}), $|S_{\mathrm{rem}}| \le \sconst(C_p^2) - 1 \le 6p - 6$. Thus
   \[
     |S| \le 10(i - 1) + 4(r - i) + (6p - 6) \le 6p + 4r + 6s - 16 < 18p - 29 - 8r \le N
   \]
   (as $12r + 6s = 6(2r + s) \le 6p - 18 < 12p - 13$ for all $p \ge 5$), contradiction.
-  \item \emph{Subcase 1a-ok (all $r - i + 1$ blocks succeed):} Set $S' := S_1 \setminus (C_1 \sqcup \cdots \sqcup C_{r-i+1})$, so $\dim\vspan\Phi_2(S') \le 9$, and set $m_{1,i} := 2r + i + 1 \le p - 2$ and $m_{2,i} := 2p - 3 - 2r - i \ge p$. Greedily peel $m_{2,i}$ disjoint $\Phi_2$-bases $B_1, \dots, B_{m_{2,i}}$ strictly inside $S'$ (size $\le 9$ each, using \emph{zero} padded $0$'s), followed by $m_{1,i}$ disjoint zero-seeded $\Phi_1$-bases $D_t = \{0\} \cup E_t$ extending $\{0\}$ inside the remainder (size $|E_t| \le 3$ each, since $\Phi_1(0) \neq 0$ already occupies dimension $1$ of $\F_p^4$). Total elements of $S$ consumed plus $1$ leftover $a_* \in S'_{\mathrm{end}}$:
+  \item \emph{Subcase 1a-ok (all $r - i + 1$ blocks succeed):} Set $S' := S_1 \setminus (C_1 \sqcup \cdots \sqcup C_{r-i+1})$, so $\dim\vspan\Phi_2(S') \le 9$, and set $m_{1,i} := 2r + i + 1 \le p - 2$ and $m_{2,i} := 2p - 3 - 2r - i \ge p$. Greedily peel $m_{2,i}$ disjoint $\Phi_2$-bases $B_1, \dots, B_{m_{2,i}}$ strictly inside $S'$ (size $\le 9$ each, using no padded zero terms), followed by $m_{1,i}$ disjoint zero-seeded $\Phi_1$-bases $D_t = \{0\} \cup E_t$ extending $\{0\}$ inside the remainder (size $|E_t| \le 3$ each, since $\Phi_1(0) \neq 0$ already occupies dimension $1$ of $\F_p^4$). Total elements of $S$ consumed plus $1$ leftover $a_* \in S'_{\mathrm{end}}$:
   \[
     10(i - 1) + 4(r - i + 1) + 9(2p - 3 - 2r - i) + 3(2r + i + 1) + 1 \;=\; 18p - 29 - 8r \;\le\; N,
   \]
@@ -432,7 +440,7 @@ Run the proof of Theorem~\ref{thm:steinitz} at $p = 7, r = 1$ (where $s = 1$, $m
 
 In both situations, the active remainder $R$ satisfies $\Phi_2(0) \notin \vspan\Phi_2(R)$, so $R \subseteq Z(Q)$ for a quadric $Q(x) = 0$ with $Q(0) = 1$.
 \begin{itemize}[nosep,leftmargin=1.6em]
-  \item \textbf{Multiplicity-free $R$:} By Lemma~\ref{lem:dickson} and Lemma~\ref{lem:reiher} ($\sconst(C_7^2) \le 25$), either $R$ lies in $\le 2$ affine hyperplanes avoiding $0$ (so $|R| \le 2(25 - 1) = 48$) or $|R| \le |Z(Q)| \le 7^2 + 7 = 56$. Hence $|S| \le 4 + 56 = 60 < 87$ (Step~1a-ok) or $|S| \le 10(1) + 10k + 56 \le 76 < 87$ (Case~B), contradiction!
+  \item \textbf{Multiplicity-free $R$:} Here $R$ is a subset of $C_7^3 \setminus \{0\}$ (each element occurs with multiplicity $1$). By Lemma~\ref{lem:dickson} and Lemma~\ref{lem:reiher} ($\sconst(C_7^2) \le 25$), either $R$ lies in $\le 2$ affine hyperplanes avoiding $0$ (so $|R| \le 2(25 - 1) = 48$) or $|R| \le |Z(Q)| \le 7^2 + 7 = 56$. Hence $|S| \le 4 + 56 = 60 < 87$ (Step~1a-ok) or $|S| \le 10(1) + 10k + 56 \le 76 < 87$ (Case~B), contradiction!
   \item \textbf{Element $a_* \in R$ of multiplicity $\ge 2$ (Reserve-and-Absorb Lemma):} Reserve two copies $a_*^{(1)}, a_*^{(2)}$ from $R$ and set $T := R \setminus \{a_*^{(1)}, a_*^{(2)}\}$. Let $P_0$ denote the total number of elements already consumed before $R$, and let $M_2, M_1$ be the remaining $\Phi_2$- and $\Phi_1$-block counts:
   \begin{itemize}[nosep,leftmargin=1.4em]
     \item \emph{Step~1a-ok:} $P_0 = 4$ (one $J^2$-block $C_1$ of degree $2$), $M_2 = 8$, $M_1 = 4$ (all $4$ zero-seeded $\Phi_1$-blocks free; Step-1 degree $d_0 = 2$; padded zeros $4 \le 6$).
@@ -487,7 +495,7 @@ Relabel so $v_0, v_1, v_2$ are coplanar and $v_3 \notin \vspan(v_0, v_1, v_2)$ (
 \[
   v_2 \in \{(1,0,1), (1,0,4), (4,0,1),\; (1,0,2), (1,0,3), (2,0,1), (3,0,1), (2,0,3), (3,0,2)\}.
 \]
-Permuting the basis vectors among $\{e_1, e_3, v_2\}$ reduces all $9$ vectors to just two canonical orbits:
+Permuting the ordered basis pair chosen from the three coplanar vectors $\{e_1, e_3, v_2\}$ (while fixing $e_2$) defines an invertible linear transformation $T' \in \mathrm{GL}_3(\F_5)$ preserving the short-zero-free hypothesis on the full $8$-core $\{v_0, \dots, v_7\}$ (since no structural assumption beyond short-zero-freeness of the $8$-core is placed on the remaining four vectors $\{v_4, v_5, v_6, v_7\}$). Explicitly, this $S_3$-action on $\{e_1, e_3, v_2\}$ partitions all $9$ candidates for $v_2$ into exactly two $\mathrm{GL}_3(\F_5)$-orbits:
 \begin{itemize}[nosep,leftmargin=1.6em]
   \item \emph{Orbit~1 $\to (1,0,1)$:} $(1,0,4)$ satisfies $e_1 = v_2 + e_3$ (swap $e_1 \leftrightarrow v_2$); $(4,0,1)$ satisfies $e_3 = e_1 + v_2$ (swap $e_3 \leftrightarrow v_2$).
   \item \emph{Orbit~2 $\to (1,0,2)$:} $(1,0,3)$ satisfies $e_1 = v_2 + 2e_3$; $(2,0,3)$ satisfies $e_3 = e_1 + 2v_2$; and swapping $e_1 \leftrightarrow e_3$ sends $(2,0,1), (3,0,1), (3,0,2)$ to $(1,0,2), (1,0,3), (2,0,3)$ respectively.
@@ -596,8 +604,13 @@ To eliminate floating-point artifacts and transcription errors, we maintain a tw
   \end{itemize}
 \end{enumerate}
 
-\begin{remark}[Explicit Formalization Boundary]
-In keeping with transparent machine verification, we note explicitly what is mechanized in Lean~4.36.0 versus proved in the manuscript: the Lean library is standalone pure-\texttt{Init} (zero Mathlib) and verifies constructively all sequence-level inductive theorems (Freeze--Schmid, inductive method, linear stabilization), all universal four-step and global all-$n \ge 2$ telescoping theorems, all combinatorial accounting/bucket/quadric inequalities, and all finite $C_5^3$ plane and $8$-core saturation certificates inside Lean's kernel. The polynomial-ring / group-algebra base bounds in $\F_p[C_q^r]$ (Olson's $p$-group theorem, $\dav_2$, BSP Lemma~2.1, Reiher's theorem, and the group-ring realizations of Theorems~\ref{thm:steinitz} and~\ref{thm:p7-mq2}) are proved completely in Sections~\ref{sec:prelim}--\ref{sec:quadric-p7} of this manuscript and passed as explicit typed hypotheses to \texttt{UniversalDk.lean} and \texttt{Telescoping.lean}.
+\begin{remark}[Explicit Formalization Boundary and External Dependencies]
+In keeping with transparent machine verification, we delineate explicitly what is verified inside Lean~4.36.0, what is proved in the manuscript, and what is imported from peer-reviewed literature:
+\begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=1.8em]
+  \item \textbf{Kernel-verified in standalone pure-\texttt{Init} Lean~4.36.0} (zero Mathlib, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}): all sequence-level inductive theorems (Freeze--Schmid Proposition~3.1, linear stabilization, inductive method, $\dav(C_n^3) \ge 3n-2$), all Theorem~\ref{thm:steinitz} parameter/accounting/bucket inequalities, all Reiher/BSP/Dickson/$p=7$ reserve-and-absorb identities, the universal four-step Theorem~\ref{thm:univ-dk} ($\forall p \ge 17$, $\forall k \ge 1$), the global all-$n \ge 2$ telescoping Theorem~\ref{thm:global-c53} (including all $239$ divisors of $720720$), and all finite $C_5^3$ plane and $8$-core saturation certificates of Lemmas~\ref{lem:2d-f5} and~\ref{lem:sat8}.
+  \item \textbf{Proved in full in Sections~\ref{sec:prelim}--\ref{sec:quadric-p7} of this manuscript:} Lemma~\ref{lem:fs-ind}, Theorem~\ref{thm:classic-base}(ii) ($\dav_2(C_p^3) \le (9p-5)/2$), Lemma~\ref{lem:elem-symm}, Lemma~\ref{lem:reiher} (Reiher's $\sconst(C_p^2) \le 4p - 3$), Lemma~\ref{lem:dickson} (Dickson's quadric dichotomy), and the group-ring realizations of Theorems~\ref{thm:steinitz} and~\ref{thm:p7-mq2}.
+  \item \textbf{Imported peer-reviewed base theorems:} Olson's $p$-group theorem (Theorem~\ref{thm:classic-base}(i)~\cite{Olson1969}), Bhowmik--Schlage-Puchta's $\sconst_{\le (3p-1)/2}(C_p^3) \le 6p - 3$ (Theorem~\ref{thm:classic-base}(iii)~\cite{BSP2012}), the classical rank-$2$ bound $\etaconst(C_p^2) = 3p - 2$~\cite{Olson1969,Edel2007,GHST2007}, $\etaconst(C_3^3) \le 17$~\cite{Edel2007}, and Zhang's $\sconst_{\le 4}(C_3^3) \le 10$~\cite{Zhang2023}. None of our theorems rely on unrefereed 2026 repositories; the group-algebra bounds in (b)--(c) are passed as explicit typed hypotheses to \texttt{UniversalDk.lean} and \texttt{Telescoping.lean}.
+\end{enumerate}
 \end{remark}
 
 \section{Concluding Remarks}
