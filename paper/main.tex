@@ -445,12 +445,14 @@ In both situations, the active remainder $R$ satisfies $\Phi_2(0) \notin \vspan\
     \item \emph{$\Phi_2(a_*)$ fails to be spanned at step $j \in \{1, \dots, M_2 - 1\}$:} Since $T_{\mathrm{rem}} \subseteq R$ already omits $\Phi_2(0)$ and now omits $\Phi_2(a_*) \in \vspan\Phi_2(R)$, we get $\dim\vspan\Phi_2(T_{\mathrm{rem}}) \le 8$! Abandon $a_*$ as target. Because $B'_1, \dots, B'_{j-1}$ are full bases of $\vspan\Phi_2(R)$ (dimension $\le 9$), they already span $\Phi_2(b_*)$ for every $b_* \in T_{\mathrm{rem}}$. Peel $M_2 - j + 1$ additional $\Phi_2$-bases strictly from $T_{\mathrm{rem}}$ (size $\le 8$ each, giving $(j - 1) + (M_2 - j + 1) = M_2$ degree-$3$ blocks from $T$), AND \textbf{absorb both reserved copies $a_*^{(1)}, a_*^{(2)}$ into two free zero-seeded $\Phi_1$-blocks} $D_{t_1} = \{0, a_*^{(1)}\} \cup E_{t_1}$ and $D_{t_2} = \{0, a_*^{(2)}\} \cup E_{t_2}$ (valid since $a_* \neq 0 \implies \{\Phi_1(0), \Phi_1(a_*)\}$ is linearly independent of size $2$, reducing $|E_{t_1}|, |E_{t_2}|$ from $\le 3$ to $\le 2$ each!), plus $1$ singleton $b_* \in T_{\mathrm{end}}$ (so $|Z| = 1$, $M_2 + k$ degree-$3$ blocks and $M_1$ degree-$2$ blocks, ideal degree $d_0 + 2 M_1 + 3(7 - M_1) = 19$). Total elements consumed:
     \begin{align*}
       \text{Step 1a-ok: } & 4 + 2 + 9(j - 1) + 8(9 - j) + (12 - 2) + 1 = 80 + j \le 87 \;\; (j \le 7), \\
-      \text{Case B: } & 10(k + 1) + 2 + 9(j - 1) + 8(M_2 - j + 1) + (13 - k) + 1 = 81 + j + k \le 87 \;\; (j \le 6 - k).
+      \text{Case B: } & 10(k + 1) + 2 + 9(j - 1) + 8(M_2 - j + 1) + (13 - k) + 1 \\
+                      & \quad = 81 + j + k \le 87 \;\; (j \le 6 - k).
     \end{align*}
     \item \emph{All $M_2 - 1$ $\Phi_2$-bases succeed, but $\Phi_1(a_*)$ fails at the $t$-th free zero-seeded $\Phi_1$-block ($1 \le t \le M_1 - k$):} Then $\{0\} \cup T_{\mathrm{rem}}$ lies in a $2$-dimensional \emph{linear} hyperplane $H_0 \cong \F_7^2$ (since $0 \in H_0$ and $\Phi_1(a_*) \notin \vspan\Phi_1(\{0\} \cup T_{\mathrm{rem}})$). On a $2$-dimensional subspace $H_0$, degree-$\le 2$ polynomials have dimension $\binom{2+2}{2} = 6$, and $\Phi_2(0) \notin \vspan\Phi_2(R)$ drops this to $\dim\vspan\Phi_2(T_{\mathrm{rem}}) \le 5$, while $\dim\vspan\Phi_1(\{0\} \cup T_{\mathrm{rem}}) \le 3$ (so each remaining zero-seeded $\Phi_1$-block takes $\le 2$ elements from $T_{\mathrm{rem}}$!). Abandon $a_*$: peel one final $\Phi_2$-basis of size $\le 5$ inside $T_{\mathrm{rem}}$ (completing all $M_2$ degree-$3$ blocks) and the remaining $M_1 - k - t + 1$ zero-seeded $\Phi_1$-blocks of size $\le 2$ each (completing all $M_1$ degree-$2$ blocks), plus $1$ singleton $b_* \in T_{\mathrm{end}}$. Ideal degree is again $d_0 + 2 M_1 + 3(7 - M_1) = 19$, and total elements consumed are:
     \begin{align*}
-      \text{Step 1a-ok: } & 4 + 2 + 9 \cdot 7 + 3(t - 1) + 5 + 2(5 - t) + 1 = 82 + t \le 86 < 87 \;\; (t \le 4), \\
-      \text{Case B: } & 10(k + 1) + 2 + 9(6 - k) + (2k + 3(t - 1)) + 5 + 2(6 - k - t) + 1 = 81 + t + k \le 86 < 87 \;\; (t \le 5 - k).
+      \text{Step 1a-ok: } & 4 + 2 + 63 + 3(t - 1) + 5 + 2(5 - t) + 1 = 82 + t \le 86 < 87 \;\; (t \le 4), \\
+      \text{Case B: } & 10(k + 1) + 2 + 9(6 - k) + (2k + 3(t - 1)) + 5 + 2(6 - k - t) + 1 \\
+                      & \quad = 81 + t + k \le 86 < 87 \;\; (t \le 5 - k).
     \end{align*}
   \end{enumerate}
 \end{itemize}
